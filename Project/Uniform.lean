@@ -19,6 +19,12 @@ def uniform_group : PMF G :=
 def uniform_zmodn (n : ℕ) [NeZero n] : PMF (ZMod n) :=
   uniform_group (ZMod n)
 
+def uniform_zmodp_matrix (n : ℕ) (p : ℕ) [NeZero p] : PMF (Matrix (Fin n) (Fin n) (ZMod p)) :=
+  PMF.uniformOfFintype (Matrix (Fin n) (Fin n) (ZMod p))
+
+def uniform_zmodp_vector (n : ℕ) (p : ℕ) [NeZero p] : PMF (Matrix (Fin n) (Fin 1) (ZMod p)) :=
+  PMF.uniformOfFintype (Matrix (Fin n) (Fin 1) (ZMod p))
+
 def uniform_bit : PMF Bool :=
   PMF.uniformOfFintype Bool
 

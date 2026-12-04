@@ -44,4 +44,4 @@ def DDH_SecureN (n : ℕ) (ε : ℕ → ℝ) (a : PPTAdversary) :=
     advantage (DDH.DDH_real Gf n a.adv) (DDH.DDH_ideal Gf n a.adv) ≤ ε n
 
 def DDH_Secure :=
-  ∃ (ε : ℕ → ℝ) (_ : negligible ε), ∀ (n : ℕ) (a : PPTAdversary), DDH_SecureN Gf n ε a
+  ∀ (a : PPTAdversary), ∃ (ε : ℕ → ℝ) (_ : negligible ε), ∀ (n : ℕ), DDH_SecureN Gf n ε a

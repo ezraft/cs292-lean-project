@@ -18,19 +18,55 @@ variable (G : Type*) [DecidableEq G] [Group G] [Finite G] [Nontrivial G] [IsCycl
 
 namespace GroupFamily
 
-@[simp, grind]
+@[grind]
 noncomputable def WordToNat (w : Word) : ℕ :=
   List.foldr (fun (b : Bool) (a : ℕ) => 2 * a + b.toNat) 0 w
 
-@[simp, grind]
+@[ grind]
 noncomputable def NatToWord (n : ℕ) : Word :=
   if n = 0 then [false] else [(n % 2) == 1] ++ NatToWord (n/2)
 
-@[simp, grind]
+theorem FixedLengthWordsFinite : ∀ (M : ℕ), {w : Word | List.length w = M}.Finite := by
+  intro M
+  induction M with
+  | zero =>
+    have h1 : {w : Word | List.length w = 0} = {[]} := by
+      ext x; exact List.length_eq_zero_iff
+    simp_all
+  | succ m ih1 =>
+    have h3 : {w : Word | List.length w = m + 1} = {false :: w | w ∈ {w : Word | List.length w = m}} ∪ {true :: w | w ∈ {w | List.length w = m}} := by
+      have hm : m + 1 > 0 := by lia
+      ext w
+      constructor
+      · intro h
+        have hw : w ≠ [] := by grind
+        have h4 : (w = (List.head w hw) :: List.tail w) := by grind
+        cases h7 : w.head hw with grind
+      · intro h
+        cases h with grind
+    have h4 : {x | ∃ w ∈ {w | List.length w = m}, false :: w = x}.Finite := by
+      exact Set.Finite.of_surjOn (List.cons false) (fun id a_1 ↦ a_1) ih1
+    have h5 : {x | ∃ w ∈ {w | List.length w = m}, true :: w = x}.Finite := by
+      exact Set.Finite.of_surjOn (List.cons true) (fun id a_1 ↦ a_1) ih1
+    rw [h3]
+    simp_all
+
+theorem WordsFinite : ∀ (M : ℕ), {w : Word | List.length w ≤ M}.Finite := by
+  intro M
+  induction M with
+  | zero => simp_all
+  | succ m ih =>
+    have h2 : {w : Word | List.length w ≤ m + 1} = {w : Word | List.length w ≤ m} ∪ {w : Word | List.length w = m + 1} := by
+      ext x
+      constructor
+      repeat' grind
+    simp_all [FixedLengthWordsFinite]
+
+@[grind]
 noncomputable def GroupEltEnumeration (g : G) : ℕ :=
   (Fintype.equivFin G) g
 
-@[simp, grind]
+@[grind]
 noncomputable def ReverseGroupEltEnumeration : ℕ → G :=
   fun n =>
     if h: n < Fintype.card G then
@@ -38,11 +74,11 @@ noncomputable def ReverseGroupEltEnumeration : ℕ → G :=
       (Fintype.equivFin G).2 nFin
     else (1 : G)
 
-@[simp, grind]
+@[grind]
 noncomputable def GroupEltEncoding (g : G) : Word :=
   NatToWord (GroupEltEnumeration G g)
 
-@[simp, grind]
+@[ grind]
 noncomputable def WordToGroupElt (w : Word) : G :=
   ReverseGroupEltEnumeration G (WordToNat w)
 
@@ -66,7 +102,7 @@ theorem NatEncodingIsCorrect : ∀ (n : ℕ), WordToNat (NatToWord n) = n := by
   | h n ih =>
     unfold NatToWord
     split
-    · simp_all
+    · simp_all [WordToNat]
     · obtain h1 := ih (n/2)
       have h2 : n/2 < n := by lia
       obtain h3 := h1 h2
@@ -76,12 +112,13 @@ theorem NatEncodingIsCorrect : ∀ (n : ℕ), WordToNat (NatToWord n) = n := by
       by_cases h4 : n % 2 == 1
       repeat' grind
 
-omit [DecidableEq G] [Finite G] [Nontrivial G] [IsCyclic G] in theorem GroupEltEncodingIsCorrect : ∀ (g : G), WordToGroupElt G (GroupEltEncoding G g) = g := by
+omit [DecidableEq G] [Finite G] [Nontrivial G] [IsCyclic G] in
+theorem GroupEltEncodingIsCorrect : ∀ (g : G), WordToGroupElt G (GroupEltEncoding G g) = g := by
   intro g
   simp only [GroupEltEncoding, WordToGroupElt, ReverseGroupEltEnumeration]
   have h1 : WordToNat (NatToWord (GroupEltEnumeration G g)) = (GroupEltEnumeration G g) := by grind
   simp only [h1]
-  simp
+  simp [GroupEltEnumeration]
 
 @[grind.]
 theorem NatEncodingIsEfficient : ∀ (m : ℕ), ∀ n ≥ 0, m < 2^n → (NatToWord m).length ≤ n + 1 := by
@@ -98,10 +135,11 @@ theorem NatEncodingIsEfficient : ∀ (m : ℕ), ∀ n ≥ 0, m < 2^n → (NatToW
       rw [List.length_append]
       grind
 
-omit [∀ (n : ℕ), DecidableEq (Gf n)] [∀ (n : ℕ), Finite (Gf n)] [∀ (n : ℕ), Nontrivial (Gf n)] [∀ (n : ℕ), Group (Gf n)] [∀ (n : ℕ), IsCyclic (Gf n)] in theorem GroupEncodingIsEfficient : ∀ (m : ℕ), ∀ n ≥ 0, Fintype.card (Gf m) < 2^n → ∀ (g : Gf m), (GroupEltEncoding (Gf m) g).length ≤ n + 1 := by
+omit [DecidableEq G] [Group G] [Finite G] [Nontrivial G] [IsCyclic G] in
+theorem GroupEncodingIsEfficient : ∀ n ≥ 0, Fintype.card G < 2^n → ∀ (g : G), (GroupEltEncoding G g).length ≤ n + 1 := by
   unfold GroupEltEncoding
-  intro m n hn hg g
-  have h : (GroupEltEnumeration (Gf m) g) < 2^n := by grind
-  apply NatEncodingIsEfficient (GroupEltEnumeration (Gf m) g) n hn h
+  intro n hn hg g
+  have h : (GroupEltEnumeration G g) < 2^n := by grind
+  apply NatEncodingIsEfficient (GroupEltEnumeration G g) n hn h
 
 end GroupFamily

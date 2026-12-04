@@ -8,7 +8,7 @@ import Project.Negligible
 
 open Cslib Cslib.Probability Cslib.Crypto
 
-variable (Message PublicKey SecretKey Ciphertext : Type*)
+variable (Message PublicKey SecretKey Ciphertext : Type*) [DecidableEq Message] [DecidableEq Ciphertext]
 
 abbrev Adversary := ℕ → Word → ProbComp Bool
 
@@ -22,9 +22,11 @@ structure PKEScheme where
   gen: ℕ → PMF (PublicKey × SecretKey)
   enc: ℕ → (pk : PublicKey) → (m : Message) → PMF Ciphertext
   dec : ℕ → (sk : SecretKey) → (ct : Ciphertext) → Message
-  correct: ∀ (n : ℕ), ∀ pk sk, (pk,sk) ∈ (gen n).support → ∀ message ct,
-    ct ∈ (enc n pk message).support → dec n sk ct = message
 
+  correct:
+    ∃ ε : ℕ → ℝ, ∀ n, ∀ pk sk, (pk,sk) ∈ (gen n).support → ∀ (message : Message), ∃ h : Set.Finite (enc n pk message).support,
+    negligible ε ∧
+    (∑ ct ∈ {ct ∈ Set.Finite.toFinset h  | (dec n sk ct = message)}, (enc n pk message) ct).toReal ≥ ((1 : ℝ) - (ε n))
 
 /- Restricting to encryption schemes which encrypt a singular bit.
    This in practice is as powerful as encrypting a full message, and it makes the proofs easier. -/
@@ -42,10 +44,10 @@ noncomputable def ideal_experiment (_ : PKEScheme Bool Word Word Word) (n : ℕ)
 
 
 def GenPolynomial (pke : PKEScheme Bool Word Word Word) :=
-  ∃ c > 0, ∃ C > 0, ∀ (n : ℕ), ∀ pk sk, (pk,sk) ∈ (pke.gen n).support → pk.length ≤ C * n^c ∧ sk.length ≤ C * n^c
+  ∃ c > 0, ∃ C > 0, ∀ n, ∀ pk sk, (pk,sk) ∈ (pke.gen n).support → pk.length ≤ C * (n^c+1) ∧ sk.length ≤ C * (n^c+1)
 
 def EncPolynomial (pke : PKEScheme Bool Word Word Word) :=
-  ∃ c > 0, ∃ C > 0, ∀ (n : ℕ), ∀ pk sk, (pk,sk) ∈ (pke.gen n).support → ∀ (m : Bool), ∀ ct ∈ (pke.enc n pk m).support, ct.length ≤ C * n^c
+  ∃ c > 0, ∃ C > 0, ∀ n, ∀ pk sk, (pk,sk) ∈ (pke.gen n).support → ∀ (m : Bool), ∀ ct ∈ (pke.enc n pk m).support, ct.length ≤ C * (n^c+1)
 
 def AdmissiblePKEScheme (pke : PKEScheme Bool Word Word Word) :=
   GenPolynomial pke ∧ EncPolynomial pke

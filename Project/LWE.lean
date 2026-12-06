@@ -7,7 +7,7 @@ import Project.MatrixEncoding
 import Project.DiscreteGaussian
 
 /-
-  A construction of public key encryption from the DDH assumption.
+  The LWE assumption states that if s is a random vector, A is a random matrix, and e is sampled from an error distribution of short vectors, then As + e is computationally indistinguishable from a random matrix.
 -/
 
 open Cslib Cslib.Probability Cslib.Crypto GroupFamily Matrix
@@ -27,7 +27,7 @@ noncomputable def LWE_real (n : ℕ) (adv : Adversary) (err : PMF (Matrix.Vec n 
   let A ← OracleComp.sample (uniform_zmodp_matrix n p)
   let s ← OracleComp.sample (uniform_zmodp_vector n p)
   let e ← OracleComp.sample (err)
-  adv n (Matrix.LWEEncoding n p A (s.transpose * A + e.transpose).transpose)
+  adv n (Matrix.LWEEncoding n p A (A * s + e))
 
 noncomputable def LWE_ideal (n : ℕ) (adv : Adversary) (_ : PMF (Matrix.Vec n (prime_gen n))) : ProbComp Bool := do
   let p := prime_gen n

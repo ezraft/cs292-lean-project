@@ -25,8 +25,8 @@
       ["Project.Negligible transitive imports (legacy)", "e1bf5dfb982e4d24"],
       ["Project.Negligible:importAllArts", "e39f54dbf4b3ae43"],
       ["Project.MatrixEncoding transitive imports (legacy)",
-       "0fec926691917aee"],
-      ["Project.MatrixEncoding:importAllArts", "f5d9fc519933e872"]]]]],
+       "86b01842ea77b841"],
+      ["Project.MatrixEncoding:importAllArts", "7182df655868a02c"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
     ["package external libraries", "00000000000006bb"],
@@ -44,4 +44,4 @@
   ["Module.name: Project.DiscreteGaussian", "411d70e38fc5ad40"],
   ["Package.id?: (some cs292-lean)", "8d5f1d5cf32cabd0"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "049ac94ad7171cb2"}
+ "depHash": "a1790be52f29491a"}

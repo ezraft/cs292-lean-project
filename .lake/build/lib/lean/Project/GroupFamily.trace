@@ -21,7 +21,7 @@
       ["Project.Negligible transitive imports (legacy)", "e1bf5dfb982e4d24"],
       ["Project.Negligible:importAllArts", "e39f54dbf4b3ae43"],
       ["Project.PKE transitive imports (legacy)", "f17a1b6c2adeb43b"],
-      ["Project.PKE:importAllArts", "625eacfeaf47ce0f"]]]]],
+      ["Project.PKE:importAllArts", "03d7b3a68127dbbb"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
     ["package external libraries", "00000000000006bb"],
@@ -39,4 +39,4 @@
   ["Module.name: Project.GroupFamily", "e87864eeff70f6e0"],
   ["Package.id?: (some cs292-lean)", "8d5f1d5cf32cabd0"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "dbb03b0225b30707"}
+ "depHash": "0b435cfa61355447"}

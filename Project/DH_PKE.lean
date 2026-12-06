@@ -173,12 +173,12 @@ theorem DDHEncFunctionPolynomial (_ : ∀ n, Prime (Fintype.ofFinite (Gf n)).car
 
 
 omit [∀ (n : ℕ), IsCyclic (Gf n)] in
-lemma DDHCorrect (prime_order : ∀ n, Prime (Fintype.ofFinite (Gf n)).card) (exp_size : ∀ n, Fintype.card (Gf n) ≤ 2^n) : ∃ ε : ℕ → ℝ, ∀ n, ∀ pk sk, (pk,sk) ∈ (DDHGen Gf n).support → ∀ (message : Bool), ∃ h : Set.Finite (DDHEnc Gf n pk message).support,
+lemma DDHCorrect (prime_order : ∀ n, Prime (Fintype.ofFinite (Gf n)).card) (exp_size : ∀ n, Fintype.card (Gf n) ≤ 2^n) : ∃ ε : ℕ → ℝ, ∀ n [NeZero n], ∀ pk sk, (pk,sk) ∈ (DDHGen Gf n).support → ∀ (message : Bool), ∃ h : Set.Finite (DDHEnc Gf n pk message).support,
     negligible ε ∧
     (∑ ct ∈ {ct ∈ Set.Finite.toFinset h  | (DDHDec Gf n sk ct = message)}, (DDHEnc Gf n pk message) ct).toReal ≥ ((1 : ℝ) - (ε n))
  := by
       exists 0
-      intro n pk sk genh message
+      intro n hn pk sk genh message
       have h : (DDHEnc Gf n pk message).support.Finite := by
         obtain h1 := DDHEncFunctionPolynomial Gf prime_order exp_size
         obtain ⟨c,hc,C,hC, h2⟩ := h1

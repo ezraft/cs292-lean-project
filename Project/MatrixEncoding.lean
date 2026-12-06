@@ -227,4 +227,46 @@ theorem FixedLengthVecEncodingIsEfficient : ∀ (l : ℕ) (n : ℕ) (p : ℕ) [N
   obtain h6 := NatEncodingIsEfficient (VecEnumeration V) ((l+1)*(n+1)) (by grind) h7
   grind
 
+noncomputable def ScalarMultiplication (n : ℕ) (p : ℕ) [NeZero p] (v : ZMod p) (r : Vec n p) : Vec n p :=
+  let rv : Vec 1 p := fun (_ : Fin 1) (_ : Fin 1) => v
+  r * rv
+
+lemma VecAppendTimesMatrixAppend (n : ℕ) (p : ℕ) [NeZero p] (s : (Vec n p)) (v : ZMod p) (A : Mat n p) (r : Vec n p) : ((MatrixAppend n p A r) * (VecAppend n p s v)) = A * s + v • r := by
+  ext x y
+  repeat' rw [Matrix.add_apply]
+  rw [Matrix.mul_apply]
+  rw [Matrix.mul_apply]
+  unfold MatrixAppend
+  unfold VecAppend
+  simp_all
+  have h2 : y = 0 := by grind
+  simp_all
+  rw [mul_comm]
+  by_cases hzero : n = 0
+  · simp_all
+    have h10 : ∀ x : Fin 1, x = 0 := by grind
+    rw [Finset.sum_dite_of_true]
+    simp_all
+    grind
+  · rw [Finset.sum_dite]
+    rw [Finset.univ_eq_attach, Finset.sum_const, Finset.card_attach, nsmul_eq_mul]
+    have h5 : Finset.card {x : Fin (n+1) | ↑x = n} = 1 := by
+      let S : Finset (Fin (n+1)) := {{val := n, isLt := (by grind)}}
+      let T : Finset (Fin (n+1)) := {x : Fin (n+1) | ↑x = n}
+      have h6 : T = S := by grind
+      unfold T at h6
+      rw [h6]
+      grind
+    rw [h5]
+    simp_all only [Fin.isValue, Nat.cast_one, one_mul]
+    rw [add_comm]
+    rw [add_right_cancel_iff.mpr]
+    let f : (a : ↥({x | ¬↑x = n} : Finset (Fin (n + 1)))) → a ∈ Finset.univ → Fin n := (fun a y => {val := a.val.val, isLt := by grind})
+    apply Finset.sum_bij f (by grind) (by grind)
+    intro b bh
+    /-coerce into fin (n+1) then to fin(n) -/
+    exact ⟨⟨⟨b.val, by grind⟩, by grind⟩, by grind⟩
+    grind
+
+
 end Matrix

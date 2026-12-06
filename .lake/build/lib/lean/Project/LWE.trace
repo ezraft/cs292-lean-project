@@ -1,9 +1,9 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["00078e5840d0b60d.olean"],
+ {"o": ["650bce01ab781767.olean"],
   "m": false,
-  "i": "6c2af63e61deec82.ilean",
+  "i": "e3bf8f8f99e73431.ilean",
   "c": "74683e3097c2cc60.c"},
  "log":
  [{"message":
@@ -21,14 +21,14 @@
       ["Project.Negligible transitive imports (legacy)", "e1bf5dfb982e4d24"],
       ["Project.Negligible:importAllArts", "e39f54dbf4b3ae43"],
       ["Project.PKE transitive imports (legacy)", "f17a1b6c2adeb43b"],
-      ["Project.PKE:importAllArts", "625eacfeaf47ce0f"],
-      ["Project.GroupFamily transitive imports (legacy)", "e1651e9994cfe2aa"],
+      ["Project.PKE:importAllArts", "03d7b3a68127dbbb"],
+      ["Project.GroupFamily transitive imports (legacy)", "dc513cbcd3b84831"],
       ["Project.GroupFamily:importAllArts", "ffcde674a07b4cf2"],
       ["Project.MatrixEncoding transitive imports (legacy)",
-       "0fec926691917aee"],
-      ["Project.MatrixEncoding:importAllArts", "f5d9fc519933e872"],
+       "86b01842ea77b841"],
+      ["Project.MatrixEncoding:importAllArts", "7182df655868a02c"],
       ["Project.DiscreteGaussian transitive imports (legacy)",
-       "7bcaa0aa2d18e23a"],
+       "a958216c7cfad6ae"],
       ["Project.DiscreteGaussian:importAllArts", "c85531c144eae7d9"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
@@ -38,7 +38,7 @@
   ["Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52",
    "e9f3658beb070375"],
   ["/Users/ezraft/Documents/cs292-lean-project/Project/LWE.lean",
-   "d98043f3d107289f"],
+   "7085e1648ef9f26e"],
   ["options",
    [["-DmaxSynthPendingDepth=3", "c78e353d34de85d4"],
     ["-Dpp.unicode.fun=true", "9b94070140457fab"],
@@ -47,4 +47,4 @@
   ["Module.name: Project.LWE", "4af27ff717ded02f"],
   ["Package.id?: (some cs292-lean)", "8d5f1d5cf32cabd0"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "bba9bb3888212378"}
+ "depHash": "17bbe3a894e2aaa6"}

@@ -24,7 +24,7 @@ structure PKEScheme where
   dec : ℕ → (sk : SecretKey) → (ct : Ciphertext) → Message
 
   correct:
-    ∃ ε : ℕ → ℝ, ∀ n, ∀ pk sk, (pk,sk) ∈ (gen n).support → ∀ (message : Message), ∃ h : Set.Finite (enc n pk message).support,
+    ∃ ε : ℕ → ℝ, ∀ n [NeZero n], ∀ pk sk, (pk,sk) ∈ (gen n).support → ∀ (message : Message), ∃ h : Set.Finite (enc n pk message).support,
     negligible ε ∧
     (∑ ct ∈ {ct ∈ Set.Finite.toFinset h  | (dec n sk ct = message)}, (enc n pk message) ct).toReal ≥ ((1 : ℝ) - (ε n))
 

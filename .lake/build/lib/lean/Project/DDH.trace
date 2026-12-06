@@ -21,8 +21,8 @@
       ["Project.Negligible transitive imports (legacy)", "e1bf5dfb982e4d24"],
       ["Project.Negligible:importAllArts", "e39f54dbf4b3ae43"],
       ["Project.PKE transitive imports (legacy)", "f17a1b6c2adeb43b"],
-      ["Project.PKE:importAllArts", "625eacfeaf47ce0f"],
-      ["Project.GroupFamily transitive imports (legacy)", "e1651e9994cfe2aa"],
+      ["Project.PKE:importAllArts", "03d7b3a68127dbbb"],
+      ["Project.GroupFamily transitive imports (legacy)", "dc513cbcd3b84831"],
       ["Project.GroupFamily:importAllArts", "ffcde674a07b4cf2"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
@@ -41,4 +41,4 @@
   ["Module.name: Project.DDH", "784d6ded83ab0912"],
   ["Package.id?: (some cs292-lean)", "8d5f1d5cf32cabd0"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "a462ac87bd15daf3"}
+ "depHash": "d08c4f09c837d861"}
